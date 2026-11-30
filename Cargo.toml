@@ -3,9 +3,9 @@ name = "tuishou"
 version = "0.3.6"
 edition = "2021"
 license = "MIT"
+publish = false
 description = "Install and update the Tuishou stack from GitHub releases"
 repository = "https://github.com/ddproxy/tuishou"
-exclude = ["/dist"]
 
 [features]
 # `top` is on by default so release builds include `tuishou top`; minimal
