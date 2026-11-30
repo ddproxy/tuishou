@@ -94,14 +94,15 @@ fn release_workflow_builds_both_musl_targets() {
     assert!(text.contains("prune-list --keep 10"));
     assert!(text.contains("set-release-version.py set"));
     assert!(
-        text.contains("AARCH64_MUSL_LINKER"),
-        "cross-linker limit must be explicit"
+        text.contains("cargo-zigbuild"),
+        "aarch64 musl builds must use cargo-zigbuild"
     );
     assert!(
-        text.contains("skipping aarch64 release target"),
-        "unsupported cross-linking must be skipped, not guessed"
+        text.contains("cargo zigbuild --release --locked --target"),
+        "release builds must use cargo zigbuild"
     );
     assert!(!text.contains("aarch64-linux-gnu-gcc"));
+    assert!(!text.contains("AARCH64_MUSL_LINKER"));
     let out = run(&path);
     assert!(
         out.status.success(),

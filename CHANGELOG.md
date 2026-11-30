@@ -6,6 +6,11 @@
 
 - `[auto_update] self = true` replaces the running `tuishou` binary at the end of an auto-update cycle.
 
+### Fixed
+
+- Write generated docs to `OUT_DIR` only; package `dist/` artifacts from release workflows.
+- Build aarch64 musl releases with pinned `cargo-zigbuild`.
+
 ## [0.3.6]
 
 ### Added
